@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { storage } from "../../firebase";
 import { getDownloadURL, ref, uploadBytes } from "firebase/storage";
 import { v4 } from "uuid";
+import Swal from 'sweetalert2'
 
 export default function RegClient() {
 
@@ -58,7 +59,6 @@ export default function RegClient() {
 			<section className="bg-gray-50 dark: cusregsec">
 				<div className="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0 cusregcard">
 					<a href="/register" className="flex items-center mb-6 text-2xl font-semibold text-gray-900 dark:text-white regtext">
-						{/* <img className="w-10 h-10 mr-2 regimg" src="https://i.ibb.co/dKgfxZQ/cus.png" alt="logo" /> */}
 						<h1 className="mb-4 text-3xl font-bold text-gray-900 dark:text-white md:text-4xl lg:text-5xl">
 							<span className="text-transparent bg-clip-text bg-gradient-to-r to-emerald-600 from-sky-400">
 								Register As A Client
@@ -129,6 +129,18 @@ export default function RegClient() {
 											else if (content.found === "contact") {
 												alert("Contact Number already exist");
 											}
+
+                                            Swal.fire({
+												icon: 'success',
+												title: 'Successful...',
+												text: 'Client Registered Successfully!',
+												footer: '<a href="/login">Go to Login</a>'
+											}).then((result) => {
+												if (result.isConfirmed) {
+													window.location.href = "/login";
+												}
+											})
+
 										})
 										.catch((err) => {
 											console.log(err);
